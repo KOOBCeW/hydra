@@ -1,0 +1,157 @@
+# HYDRA in the host simulator (from fm1-base): tools/build.py ../koobcew/fm-1/hydra --host, then
+#   ../koobcew/fm-1/hydra/build/host/hydra_host ../koobcew/fm-1/hydra/tests/hydra.txt ../koobcew/fm-1/hydra/build/host
+wait 600
+shot boot.png
+expect mat 0
+expect page 0
+# DRIP: a hit lands, the faucet keeps dripping while held (sustain), and stops after the release
+key 7 down 100
+wait 40
+expect voices 1
+expect impacts >0
+wav drip_hit.wav
+wait 2500
+wavstop
+expect peak_db_min -30
+shot drip.png
+key 7 up
+wait 2000
+expect voices 0
+# the envelope as a drum layer: decay short, sustain 0, a GLASS hit that dies while the key is still held
+turn PRESET 30
+wait 30
+expect mat 30
+tap ENV
+wait 30
+expect page 1
+turn K2 -15
+turn K3 -30
+wait 30
+shot env.png
+wav glass_hit.wav
+midi 90 3C 7F
+wait 1500
+expect voices 1
+midi 80 3C 00
+wait 800
+wavstop
+expect voices 0
+expect peak_db_min -30
+# back to a sustain; the body in tune: C4 then G4 (glass_c, glass_g)
+turn K2 15
+turn K3 30
+wait 30
+wav glass_c.wav
+midi 90 3C 64
+wait 1500
+midi 80 3C 00
+wait 1200
+wavstop
+wav glass_g.wav
+midi 90 43 64
+wait 1500
+midi 80 43 00
+wait 1200
+wavstop
+# ALGO jumps a family: DEEP's first, then round to DROPS
+turn ALGO 1
+wait 30
+expect mat 36
+turn ALGO 3
+wait 30
+expect mat 0
+# a slow attack (1.7 s): SURF swells in
+turn PRESET 23
+turn K1 45
+wait 30
+wav surf.wav
+midi 90 30 64
+wait 3000
+midi 80 30 00
+wait 2500
+wavstop
+turn K1 -45
+# the TONE page: CHAOS 0, a SPLASH twice the same (splash_a/b)
+tap EDIT
+wait 30
+expect page 2
+turn PRESET -17
+turn K4 -25
+wait 30
+expect mat 6
+shot tone.png
+wav splash_a.wav
+midi 90 30 7F
+wait 60
+midi 80 30 00
+wait 1500
+wavstop
+wav splash_b.wav
+midi 90 30 7F
+wait 60
+midi 80 30 00
+wait 1500
+wavstop
+# SEL freezes: released gestures keep flowing
+tap FX
+wait 30
+expect page 4
+shot fx.png
+turn PRESET 27
+wait 30
+midi 90 40 64
+wait 100
+midi 80 40 00
+tap SEL
+wait 30
+expect frozen 1
+wait 3000
+expect voices >0
+tap SEL
+wait 6000
+expect voices 0
+# settings across a reboot
+tap SAVE
+wait 30
+expect dirty 0
+reboot
+wait 600
+expect mat 33
+expect page 4
+expect visc 50
+# the transport: REC from a stop plays and records; a hold of REC clears; ARP on and off at a touch
+tap SEQ
+wait 30
+expect page 8
+expect notes 9
+turn K1 4
+expect notes 0
+tap REC
+wait 30
+expect play 1
+expect rec 1
+key 3 down 100
+wait 150
+key 3 up
+wait 400
+key 8 down 100
+wait 150
+key 8 up
+expect notes 2
+press REC
+wait 2200
+release REC
+wait 30
+expect notes 0
+expect rec 1
+tap PLAY
+wait 30
+expect play 0
+expect rec 0
+tap ARP
+wait 30
+expect arp 1
+expect page 7
+tap ARP
+wait 30
+expect arp 0

@@ -1,0 +1,248 @@
+# HYDRA's clock, arp and sequencer in the host simulator (from fm1-base): tools/build.py ../koobcew/fm-1/hydra --host,
+#   then ../koobcew/fm-1/hydra/build/host/hydra_host ../koobcew/fm-1/hydra/tests/play.txt ../koobcew/fm-1/hydra/build/host
+wait 600
+expect transpose 1
+# the clock goes out by USB all the time (120: 48 a second)
+expect clocks_out >20
+# ARP: on at a touch, three keys, 1/16 at 120: eight steps a second
+turn PRESET 30
+tap ARP
+wait 30
+expect arp 1
+expect page 7
+key 3 down 100
+key 7 down 100
+key 10 down 100
+wav arp.wav
+wait 2000
+wavstop
+expect arp_steps >14
+expect voices >0
+key 3 up
+key 7 up
+key 10 up
+tap ARP
+wait 30
+expect arp 0
+wait 1500
+# REC from a stop: playing and recording; four notes, the first round; then they play back, round after round
+tap SEQ
+expect notes 9
+turn K1 4
+wait 30
+expect notes 0
+out
+tap REC
+wait 30
+expect play 1
+expect rec 1
+expect_out USB FA
+key 0 down 110
+wait 100
+key 0 up
+wait 400
+key 4 down 90
+wait 100
+key 4 up
+wait 400
+key 7 down 100
+wait 300
+key 7 up
+wait 200
+key 12 down 100
+wait 100
+key 12 up
+expect notes 4
+tap REC
+wait 30
+expect rec 0
+expect play 1
+wav seq.wav
+wait 4000
+wavstop
+expect seq_notes >7
+# the pattern waiting: 6 comes in at the round's end
+turn K1 1
+wait 30
+expect pattern 4
+wait 2100
+expect pattern 5
+turn K1 -1
+wait 2100
+expect pattern 4
+out
+tap PLAY
+wait 30
+expect play 0
+expect_out USB FC
+# the demos: the melody, then the chords (32 steps), playing
+turn K1 -3
+wait 30
+expect notes 7
+turn K1 1
+wait 30
+expect notes 12
+turn K1 2
+wait 30
+# the computer's clock (125 a minute) and its START: followed; its STOP; half a second without it, ours again
+midi FA
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+midi F8
+wait 18
+expect ext 1
+expect play 1
+expect bpm >118
+expect bpm <133
+midi FC
+wait 30
+expect play 0
+wait 700
+expect ext 0
+# SAVE keeps the patterns
+tap SAVE
+wait 30
+expect dirty 0
+reboot
+wait 600
+expect notes 4

@@ -1,0 +1,20 @@
+# HYDRA's build settings (fm1-base tools/build.py)
+name = "HYDRA"
+title = "HYDRA"                # the name hubs show (the USB maker's name is KOOBCeW)
+id_prefix = "FM-1_4747"        # package identity: dev FM-1_474700, releases FM-1_4747XXYYZZ (FM-1_47XXYYZZ is FRASIL's, on The Firmware Hub)
+usb_manufacturer = "KOOBCeW"
+usb_product = "HYDRA"
+o2 = ["engine.c"]              # the DSP at -O2
+words = "words.tsv"
+ble = false
+mirror = true
+tagline = "a library of liquids: drops, rain, streams, waves, glasses, fizz, mud, in tune, with an ADSR"
+repo = "https://github.com/KOOBCeW/hydra"
+install = "https://koobcew.com/hydra/install/"
+site = "https://koobcew.com/hydra/"
+screenshot = "docs/img/screen.png"
+licence = "MPL-2.0"
+credits = "Built on fm1-base by Charles Vestal (MPL-2.0)."
+author = "KOOBCeW"
+description = "52 liquid scenes in 8 families, played as physical gestures (faucets, self-exciting bubble clouds, waves, gulps) on tuned bodies (glass, basin, bottle, pipe, tin). Per-voice ADSR for layering drums, a mix of the layers, TUNE onto the note's harmonics in a scale, organic motion (drift, gusts, tide), drive, filter, ping-pong delay, reverb, an arp and an 8-pattern sequencer on the MIDI clock."
+tags = ["synth"]
